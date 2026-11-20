@@ -1,4 +1,4 @@
-# Przykład routers/<router_id>/dynamic-baseline.yml (ADR-006): legalne zachowania
+# Przykład routers/<router_id>/dynamic-baseline.yml: legalne zachowania
 # instalacji w czasie, wpisywane ręcznie z okna uznanego za czyste.
 # Sprawdzenie: python3 tools/policy_lint.py --dynamic examples/dynamic-baseline.yml
 schema_version: "1.0"

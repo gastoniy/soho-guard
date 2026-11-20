@@ -4,5 +4,5 @@
 # (-e @vault-rN.yml, --vault-password-file) i nie pojawia się w wierszu poleceń ani w logu.
 routeros_user: ansible
 routeros_password: "{{ lookup('ansible.builtin.vars', 'vault_' ~ router_id ~ '_ansible_pw') }}"
-# Zadania z hasłem połączenia mają no_log; do diagnostyki operator może podać -e harness_no_log=false.
+# Do diagnostyki można podać -e harness_no_log=false.
 harness_no_log: true

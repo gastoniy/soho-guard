@@ -1,5 +1,5 @@
 ---
-# Odczyt menu RouterOS do pliku JSON (H5): wynik scenariusza i obiekty bramki własnym kanałem harnessu.
+# Odczyt menu RouterOS do pliku JSON: wynik scenariusza i obiekty bramki własnym kanałem harnessu.
 # Wejście: read_paths (lista, np. ["ip socks"]), read_out (plik wynikowy na hoście),
 #          read_raw (domyślnie false). Wynik: {menu: [wiersze]}.
 # read_raw=false: community.routeros.api_info (wartości typowane; wymaga modelu menu dla wersji RouterOS).

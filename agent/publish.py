@@ -1,9 +1,8 @@
-"""Publikacja do repo instalacji (ADR-005 R9).
+"""Publikacja do repo instalacji.
 
 Niewysłane dane czekają w outboxie, nie w gicie. Commit powstaje dopiero przy publikacji,
 w tymczasowym worktree: dane routera wychodzą więc wyłącznie przez jego łącze, a czas
-commita, który sprawdza watcher, to czas publikacji. Commity czekające we wspólnym klonie
-wyszłyby przy pushu drugiego routera i ukryły brak egresu przez pierwszy.
+commita, który sprawdza watcher, to czas publikacji.
 """
 from __future__ import annotations
 
@@ -53,7 +52,7 @@ def _moment(value: str) -> datetime:
 
 
 def should_publish(state_doc: dict, has_pending: bool, published: dict | None) -> bool:
-    """R9: zdarzenie, zmiana stanu albo przypadający heartbeat."""
+    """Zdarzenie, zmiana stanu albo przypadający heartbeat."""
     if has_pending or not published or published["digest"] != state_digest(state_doc):
         return True
     heartbeat = state_doc["heartbeat"]
@@ -93,12 +92,10 @@ class Publisher:
         try:
             out, err = process.communicate(timeout=GIT_TIMEOUT)
         except subprocess.TimeoutExpired as exc:
-            # Cała grupa: ssh trzymałby potoki i communicate nie wróciłoby.
             os.killpg(process.pid, signal.SIGKILL)
             process.communicate()
             raise PublishError(f"git {args[0]}: przekroczono {GIT_TIMEOUT} s") from exc
         if process.returncode != 0:
-            # Przyczyna bywa w pierwszych wierszach, na końcu git dopisuje ogólną podpowiedź.
             detail = " ".join(err.split()) or process.returncode
             raise PublishError(f"git {args[0]}: {detail}"[:MAX_MESSAGE])
         return out

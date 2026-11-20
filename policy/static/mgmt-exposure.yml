@@ -55,6 +55,6 @@ rules:
     severity: medium
     ioc: false
     phase: static
-    trace: { timeline: "słabe szyfry SSH — §3 mitygacje" }
+    trace: { timeline: "słabe szyfry SSH" }
     check: { path: /ip/ssh, assert: { strong-crypto: "yes" } }
     remediate: { set: { strong-crypto: "yes" } }

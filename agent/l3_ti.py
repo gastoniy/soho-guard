@@ -1,10 +1,5 @@
-"""L3: reputacja celów z findingów dynamicznych (OTX).
+"""L3: reputacja celów z findingów dynamicznych (OTX)."""
 
-TI potwierdza istniejący finding, nie tworzy nowego: wynik trafia do
-evidence.l3_corroboration. Zapytanie wychodzi z adresu źródłowego instalacji
-(zakaz egresu przez łącze utrzymaniowe), wynik jest trzymany w cache 24 h.
-Awaria TI obniża status warstwy L3, nigdy nie tworzy findingu.
-"""
 from __future__ import annotations
 
 import http.client
@@ -78,8 +73,7 @@ def _category(tag: str) -> str | None:
 
 
 def verdict(doc: dict) -> dict:
-    """validation (np. biała lista) → benign; liczba pulse: ≥3 malicious, 1–2 suspicious,
-    0 unknown. Progi wstępne, do kalibracji."""
+    """validation (np. biała lista) → benign; liczba pulse: ≥3 malicious, 1–2 suspicious, 0 unknown."""
     pulses = (doc.get("pulse_info") or {}).get("pulses") or []
     count = int((doc.get("pulse_info") or {}).get("count") or len(pulses))
     if doc.get("validation"):

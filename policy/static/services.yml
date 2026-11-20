@@ -1,6 +1,6 @@
 # Polityka uniwersalna — hardening usług. Wszystkie reguły: ioc=false
 # (luka konfiguracyjna, nie oznaka aktywnej kompromitacji) → auto-remediacja
-# do stanu bezpiecznego. Pochodzenie: §3 timeline'u (mitygacje MikroTik).
+# do stanu bezpiecznego.
 layer: static
 rules:
   - id: policy.services.socks.disabled

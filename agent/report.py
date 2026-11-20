@@ -1,8 +1,4 @@
-"""Raport i stan (ADR-005): R1, R2, R3, ULID, łańcuch raportów, zapis atomowy.
-
-R1 i R2 są tu liczone niezależnie od tools/validate_report.py: walidator ma sprawdzać
-wynik agenta, a nie powtarzać ten sam kod.
-"""
+"""Raport i stan: ULID, łańcuch raportów, zapis atomowyю"""
 from __future__ import annotations
 
 import copy
@@ -52,7 +48,7 @@ def state_posture(open_findings: list[dict], coverage: str) -> str:
 
 def should_report(prev_state: dict | None, posture: str, coverage: str, reconciled: Reconciled,
                   actions: list[dict], error_kinds: list[str], prev_error_kinds: list[str]) -> bool:
-    """R3. Błąd przebiegu liczy się przy zmianie zestawu błędów: trwała awaria nie może
+    """Błąd przebiegu liczy się przy zmianie zestawu błędów: trwała awaria nie może
     wydłużać łańcucha raportem co 5 minut."""
     if prev_state is None or actions or reconciled.resolved:
         return True

@@ -1,6 +1,6 @@
-# Progi uniwersalne fazy dynamicznej (ADR-006). Allowlisty i "normalne"
+# Progi uniwersalne fazy dynamicznej. Allowlisty i "normalne"
 # instalacji są lokalne (dynamic-baseline.yml) — tu tylko to, co zawsze złe.
-# ioc=true → posture compromise-suspected → akcja alert (R8, bez remediacji).
+# ioc=true → posture compromise-suspected → akcja alert.
 layer: dynamic
 rules:
   - id: policy.dynamic.ti-malicious

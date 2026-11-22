@@ -1,3 +1,4 @@
+# AI-ASSISTED: wygenerowane z pomocą Claude Code Opus 5.5 Efforts High (Anthropic) według specyfikacji autora
 """Obiekt routera sprawdzany własnym odczytem harnessu (H5, wynik scenariusza).
 
 Dla każdego scenariusza z krokiem `apply`: menu RouterOS, filtr wiersza, wartości po apply

@@ -1,3 +1,4 @@
+# AI-ASSISTED: wygenerowane z pomocą Claude Code Opus 5.5 Efforts High (Anthropic) według specyfikacji autora
 """Dostęp do routera wyłącznie kontem `ansible`: playbooki scenariuszy i resetu, odczyt obiektów (H5),
 eksport konfiguracji i polecenie resetu przez SSH.
 

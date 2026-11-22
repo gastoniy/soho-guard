@@ -1,3 +1,4 @@
+# AI-ASSISTED: co-written
 """L1: odczyt konfiguracji routera przez api-ssl, wyłącznie z weryfikacją CA."""
 from __future__ import annotations
 

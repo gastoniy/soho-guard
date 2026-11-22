@@ -1,3 +1,4 @@
+# AI-ASSISTED: wygenerowane z pomocą Claude Code Opus 5.5 Efforts High (Anthropic) według specyfikacji autora
 """Bramka H5: czy router jest w baseline.
 
 Dwa niezależne porównania, oba kontem `ansible`:

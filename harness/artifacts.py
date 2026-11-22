@@ -1,3 +1,4 @@
+# AI-ASSISTED: wygenerowane z pomocą Claude Code Opus 5.5 Efforts High (Anthropic) według specyfikacji autora
 """Artefakty agenta w GitHubie (H9, D-G): numery PR i issue z raportu przebiegu.
 
 Domyślnie wyłącznie odczyt (`gh pr list`, `gh issue list`, cwd = klon site-lab). Zamykanie tylko

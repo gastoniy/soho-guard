@@ -1,3 +1,4 @@
+# AI-ASSISTED: review
 """CLI i cykl agenta: python -m agent --router r1 --once [--dry-run | --no-remediate]."""
 from __future__ import annotations
 

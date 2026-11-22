@@ -1,3 +1,4 @@
+# AI-ASSISTED: wygenerowane z pomocą Claude Code Opus 5.5 Efforts High (Anthropic) według specyfikacji autora
 """Pełny reset routera do baseline (H4).
 
   1. pliki do wgrania: zbiór stałych nazw z `baseline.rsc.j2` (site-lab, bieżący commit) musi się

@@ -1,3 +1,4 @@
+# AI-ASSISTED: wygenerowane z pomocą Claude Code Opus 5.5 Efforts High (Anthropic) według specyfikacji autora
 """Oracle harnessu: kontrakt `tools/oracle_eval.py` + czasy H11 + budżet MTTD + end_state z odczytu.
 
 Czasy (H11), wszystkie względem `t0` (potwierdzenie zmiany odczytem harnessu):

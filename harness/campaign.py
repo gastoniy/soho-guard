@@ -1,3 +1,4 @@
+# AI-ASSISTED: wygenerowane z pomocą Claude Code Opus 5.5 Efforts High (Anthropic) według specyfikacji autora
 """Kampania: plan YAML (`harness/campaigns/*.yml`) → pełne resety na start, przebiegi kroków
 z powtórzeniami i losowym przesunięciem (ziarno kampanii), zbiorczy wynik JSON.
 

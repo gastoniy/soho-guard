@@ -1,3 +1,4 @@
+# AI-ASSISTED: review
 """Publikacja do repo instalacji.
 
 Niewysłane dane czekają w outboxie, nie w gicie. Commit powstaje dopiero przy publikacji,

@@ -1,3 +1,4 @@
+# AI-ASSISTED: co-written
 """L2: odczyt logów Zeeka z mirrora WAN.
 
 Okno zamiast kursora: wpis conn.log powstaje po końcu przepływu, a ts to jego początek,

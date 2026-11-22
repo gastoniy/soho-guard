@@ -1,3 +1,4 @@
+# AI-ASSISTED: co-written
 """L2 statystyczna: wyniki RITA z ClickHouse.
 
 Import zapisuje w threat_mixtape tylko pary przeliczone w tym imporcie (ostatni może

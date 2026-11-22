@@ -1,3 +1,6 @@
+# AI-ASSISTED: reguły według szkicu i analizy zagrożeń autora; pola (ścieżki, warunki, trace)
+# uzupełnione z pomocą Claude Opus 5.5 Efforts High (Anthropic) na podstawie materiałów autora, zweryfikowane ręcznie.
+
 # Progi uniwersalne fazy dynamicznej. Allowlisty i "normalne"
 # instalacji są lokalne (dynamic-baseline.yml) — tu tylko to, co zawsze złe.
 # ioc=true → posture compromise-suspected → akcja alert.

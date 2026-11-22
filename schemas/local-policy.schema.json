@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://soho-guard.local/schemas/1.0.0/local-policy.schema.json",
+  "$comment": "AI-ASSISTED: schemat wygenerowany z pomocą Claude Opus 5.5 Effort Hight (Anthropic); struktura, reguły i zgodność z kontraktem przejrzane i zweryfikowane przez autora (testy, walidator CI).",
   "title": "soho-guard: polityka lokalna routera",
   "description": "Plik routers/<router_id>/local-policy.yml pisany ręcznie, onboarding go nie tworzy ani nie zmienia. Polityka lokalna może tylko zaostrzać politykę uniwersalną. Brak pól ioc, remediate i phase jest celowy: reguły lokalne są statyczne, nie są wskaźnikiem kompromitacji i kończą się PR lub alertem (R8). Reguły międzypolowe sprawdza tools/policy_lint.py --local.",
   "type": "object",

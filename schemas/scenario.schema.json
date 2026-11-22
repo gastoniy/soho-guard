@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://soho-guard.local/schemas/1.0.0/scenario.schema.json",
+  "$comment": "AI-ASSISTED: schemat wygenerowany z pomocą Claude Opus 5.5 Effort Hight (Anthropic); struktura, reguły i zgodność z kontraktem przejrzane i zweryfikowane przez autora (testy, walidator CI).",
   "title": "soho-guard: manifest scenariusza testowego",
   "description": "Manifest sterujący harnessem i kontraktem oracle'a (ADR-005, B1). Struktura zamknięta. Reguły międzypolowe zależne od klasy (spójność expect z class) sprawdza manifest_lint.py. Enumy posture/rule_source/phase/rule pochodzą z common.schema.json — wspólne źródło prawdy z raportem.",
   "type": "object",

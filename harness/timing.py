@@ -1,3 +1,4 @@
+# AI-ASSISTED: wygenerowane z pomocą Claude Code Opus 5.5 Efforts High (Anthropic) według specyfikacji autora
 """Siatka cyklu agenta, wybór momentu apply i przesunięcie względem siatki.
 
 Timer agenta: `OnCalendar=*:0/5` (UTC i czas lokalny mają tę samą siatkę 5-minutową), odczyt L1

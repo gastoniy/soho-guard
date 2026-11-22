@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# AI-ASSISTED: generated
 """Walidator kontraktu raportu agenta soho-guard.
 
 Dwa poziomy kontroli:

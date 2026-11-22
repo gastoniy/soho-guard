@@ -1,3 +1,4 @@
+# AI-ASSISTED: co-written
 """Normalizacja stanu routera wspólna dla agenta i onboardingu.
 
 Tylko biblioteka standardowa. Moduł nie otwiera połączeń: odczyt dostaje gotowy

@@ -39,7 +39,7 @@ from agent.normalize import (  # noqa: E402,F401
 )
 from agent.static_eval import check_rule  # noqa: E402
 
-# transport (leniwe importy: pozwala testować część czystą bez bibliotek)
+# transport
 def connect_api(host, user, password, tls=False, port=None, verify=False, ca_file=None):
     from librouteros import connect
     if tls:

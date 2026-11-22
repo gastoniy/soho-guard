@@ -1,3 +1,4 @@
+# AI-ASSISTED: co-written
 """Faza dynamiczna: detektory na danych Zeeka i próbkach tablicy połączeń routera.
 
 Wynik ma postać naruszeń jak w fazie statycznej. Okno WINDOW_S sprawia, że finding

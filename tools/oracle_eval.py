@@ -1,3 +1,4 @@
+# AI-ASSISTED: co-written
 #!/usr/bin/env python3
 """Oracle referencyjny: ocena manifestu scenariusza względem opublikowanego
 raportu i stanu.

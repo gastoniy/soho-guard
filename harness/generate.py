@@ -1,3 +1,4 @@
+# AI-ASSISTED: wygenerowane z pomocą Claude Code Opus 5.5 Efforts High (Anthropic) według specyfikacji autora
 """Krok ruchowy (generate) scenariuszy behawioralnych — emulacja zachowania (A2) wobec c2-lab.
 
 Sterownik per `generate.from`: `start` (t0 = start ruchu, `generate.t0_marker`) i opcjonalnie

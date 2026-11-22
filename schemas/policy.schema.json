@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://soho-guard.local/schemas/1.0.0/policy.schema.json",
+  "$comment": "AI-ASSISTED: schemat wygenerowany z pomocą Claude Opus 5.5 Effort Hight (Anthropic); struktura, reguły i zgodność z kontraktem przejrzane i zweryfikowane przez autora (testy, walidator CI).",
   "title": "soho-guard: plik polityki uniwersalnej",
   "description": "Reguły warstwy uniwersalnej (policy/, ADR-002). Pochodzenie reguły wyznacza prefiks id (policy.*/integrity.* = universal). severity i ioc są przepisywane do findingu (ADR-005). Reguła statyczna ma check (+ opcjonalnie remediate); reguła dynamiczna ma detector. Wersją całości jest tag repozytorium policy/, nie pole w pliku.",
   "type": "object",

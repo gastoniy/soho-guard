@@ -9,7 +9,6 @@ Dwa poziomy:
 
 Użycie: manifest_lint.py scenariusz.yml...
 Kod wyjścia: 0 = OK, 1 = naruszenie, 2 = błąd odczytu/użycia.
-Wymaga: PyYAML, jsonschema>=4.18.
 """
 from __future__ import annotations
 import json, sys

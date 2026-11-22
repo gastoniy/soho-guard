@@ -1,3 +1,6 @@
+# AI-ASSISTED: reguły według szkicu i analizy zagrożeń autora; pola (ścieżki, warunki, trace)
+# uzupełnione z pomocą Claude Opus 5.5 Efforts High (Anthropic) na podstawie materiałów autora, zweryfikowane ręcznie.
+
 # Ekspozycja interfejsów zarządzania. Uniwersalnie: usługi zarządzania
 # nie mogą być publiczne (adres musi być ograniczony do zakresu prywatnego).
 # Konkretny segment MGMT jest lokalny (inventory), więc uniwersalnie

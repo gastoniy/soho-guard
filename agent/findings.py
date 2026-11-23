@@ -1,4 +1,4 @@
-"""Findingi: fingerprint (R7), redakcja (R6), rozliczenie z poprzednim przebiegiem."""
+"""Findingi: fingerprint, redakcja, rozliczenie z poprzednim przebiegiem."""
 from __future__ import annotations
 
 import hashlib
@@ -49,7 +49,7 @@ def _text(value) -> str:
 
 
 def render_values(values: dict | None) -> dict | None:
-    """Wartości do raportu: same napisy, atrybuty wrażliwe w postaci skrótu (R6)."""
+    """Wartości do raportu: same napisy, atrybuty wrażliwe w postaci skrótu."""
     if values is None:
         return None
     out = {}

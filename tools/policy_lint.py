@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Walidacja plików polityki uniwersalnej (ADR-002/B2) i lokalnej.
+"""Walidacja plików polityki uniwersalnej i lokalnej.
 
 Poziomy:
   1. struktura   - JSON Schema 2020-12 (schemas/policy.schema.json)
@@ -17,7 +17,7 @@ Użycie: policy_lint.py policy/            (katalog, rekurencyjnie)
         policy_lint.py plik.yml...
         policy_lint.py --local routers/*/local-policy.yml
         policy_lint.py --dynamic routers/*/dynamic-baseline.yml
-Kod: 0 OK, 1 naruszenie, 2 błąd. Wymaga PyYAML, jsonschema>=4.18.
+Kod: 0 OK, 1 naruszenie, 2 błąd.
 """
 from __future__ import annotations
 import ipaddress, json, re, sys

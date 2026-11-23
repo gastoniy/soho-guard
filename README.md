@@ -38,3 +38,10 @@ hoście, nigdy na węźle monitorującym; konfiguracja lokalna `harness.yml` (wz
     python -m harness summary /path/to/results/ [--csv F]
 
 Wyniki (JSON i log na przebieg) trafiają do `harness/results/` (ignorowany przez Git).
+
+## Oznaczenia udziału AI
+Pliki z udziałem AI mają nagłówek `AI-ASSISTED`:
+- `generated` — kod wygenerowany z pomocą AI według specyfikacji autora, sprawdzony i przetestowany przez autora;
+- `co-written` — kod pisany przez autora wspólnie z AI;
+- `review` — kod autora, przejrzany z pomocą AI;
+- nagłówek opisowy (polityka, schematy, harness) — zakres udziału podany w treści nagłówka.

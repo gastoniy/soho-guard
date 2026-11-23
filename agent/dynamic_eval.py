@@ -1,3 +1,4 @@
+# AI-ASSISTED: co-written
 """Faza dynamiczna: detektory na danych Zeeka i próbkach tablicy połączeń routera.
 
 Wynik ma postać naruszeń jak w fazie statycznej. Okno WINDOW_S sprawia, że finding
@@ -17,8 +18,7 @@ from agent.report import timestamp
 from agent.static_eval import Violation
 
 SAMPLE_MARGIN_S = 2
-# Stany Zeeka dla przepływu TCP/UDP zestawionego w obie strony: tylko taki router musi
-# śledzić. ICMP ma zawsze stan OTH, więc o zestawieniu świadczy odpowiedź.
+# Stany Zeeka dla przepływu TCP/UDP zestawionego w obie strony. ICMP ma zawsze stan OTH, więc o zestawieniu świadczy odpowiedź.
 ESTABLISHED = {"SF", "S1", "S2", "S3", "RSTO", "RSTR"}
 CONN_PATH = "/zeek/conn"
 DNS_PATH = "/zeek/dns"
@@ -159,7 +159,7 @@ def dga(rule: dict, data: ZeekData, suffixes: list[str]) -> list[Violation]:
         hits = [r for r in rows if suspicious_name(r["query"], cond, suffixes)]
         names = sorted({r["query"].rstrip(".").lower() for r in hits})
         if len(names) >= int(cond.get("min_distinct", 3)):
-            # Nazwy tylko w dowodzie lokalnym: zdradzałyby ruch hostów LAN (R6).
+            # Nazwy tylko w dowodzie lokalnym: zdradzałyby ruch hostów LAN.
             found.append(_dns_violation(rule, data, resolver, hits, {"names": names[:MAX_DETAIL]}))
     return found
 
@@ -271,7 +271,7 @@ def evaluate(rules: list[dict], data: ZeekData | None, samples: list[dict] | Non
     for rule in rules:
         detector = rule.get("detector")
         if detector not in SUPPORTED:
-            continue                      # ti: TI tylko potwierdza findingi (D4)
+            continue
         if detector == "rita.beacon":
             if rita is None:
                 skip(rule, rita_reason or "brak wyników RITA")

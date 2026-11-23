@@ -1,3 +1,4 @@
+# AI-ASSISTED: wygenerowane z pomocą Claude Code Opus 5.5 Efforts High (Anthropic) według specyfikacji autora
 """Konfiguracja harnessu z lokalnego `harness.yml` (`--config`, `$SOHO_HARNESS_CONFIG`
 albo `harness/harness.yml` w repo, objęty `.gitignore`); wzorzec: `harness/harness.example.yml`.
 

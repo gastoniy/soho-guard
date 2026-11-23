@@ -1,3 +1,4 @@
+# AI-ASSISTED: co-written
 """L1: odczyt konfiguracji routera przez api-ssl, wyłącznie z weryfikacją CA."""
 from __future__ import annotations
 
@@ -30,8 +31,7 @@ class L1Result:
     duration_ms: int = 0
     errors: list[tuple[str, str]] = field(default_factory=list)   # (kod, opis)
     failed_menus: dict[str, str] = field(default_factory=dict)
-    # Próbki tablicy połączeń: {"at": epoch, "targets": [[cel, proto, port]]}. None: brak
-    # odczytu albo śledzenie wyłączone, wtedy rozbieżności nie da się ocenić.
+    # Próbki tablicy połączeń: {"at": epoch, "targets": [[cel, proto, port]]}. None: nie da się ocenić
     samples: list[dict] | None = None
     samples_note: str | None = None
 
@@ -82,7 +82,7 @@ def _endpoint(address, port, proto: str) -> tuple[str, int | None] | None:
 
 def connection_targets(rows) -> list[list]:
     """Strona zewnętrzna wpisów: cel oryginalny i źródło odpowiedzi (dstnat). Adresów
-    LAN (src-address) agent nie zapisuje nawet lokalnie (R6)."""
+    LAN (src-address) agent nie zapisuje nawet lokalnie."""
     targets = set()
     for row in rows:
         proto = str(row.get("protocol") or "")
@@ -115,8 +115,8 @@ def sample_connections(api, clock: Callable[[], datetime], sleep=time.sleep) -> 
 
 
 def _classify_connect_error(exc: Exception) -> tuple[str, bool]:
-    """Zwraca (kod błędu, czy router odrzucił logowanie). Tylko odrzucenie jest sygnałem
-    R4; awaria łączności obniża pokrycie i nie jest wskaźnikiem kompromitacji."""
+    """Zwraca (kod błędu, czy router odrzucił logowanie).
+    Tylko odrzucenie jest sygnałem; awaria łączności obniża pokrycie i nie jest wskaźnikiem kompromitacji."""
     if isinstance(exc, ssl.SSLCertVerificationError):
         return "l1.tls-verify-failed", False
     if isinstance(exc, ssl.SSLError):

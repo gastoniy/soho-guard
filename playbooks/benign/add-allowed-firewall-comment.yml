@@ -1,6 +1,6 @@
 ---
 # BEN-002: legalna zmiana dozwolona przez obie polityki — komentarz reguły filtra
-# (local-policy: drift.ignore firewall_filter/comment). Oczekiwany brak findingu (okno H10).
+# (local-policy: drift.ignore firewall_filter/comment). Oczekiwany brak findingu.
 # apply: komentarz reguły input/icmp → wartość BEN-002; revert (--tags revert): komentarz baseline.
 # Stałe zgodne z harness/probes.py (BEN002_COMMENT_*).
 - name: BEN-002 — zmiana komentarza reguły filtra

@@ -1,3 +1,4 @@
+# AI-ASSISTED: wygenerowane z pomocą Claude Code Opus 5.5 Efforts High (Anthropic) według specyfikacji autora
 """Odczyt wyniku agenta z repo instalacji (`soho-guard-site-lab`), wyłącznie przez Gita, tylko odczyt.
 
 Harness robi `git fetch` klonu na hoście i czyta pliki z commitów zdalnej gałęzi (`git show`);

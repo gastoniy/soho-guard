@@ -1,3 +1,4 @@
+# AI-ASSISTED: wygenerowane z pomocą Claude Code Opus 5.5 Efforts High (Anthropic) według specyfikacji autora
 """Skoordynowany przebieg pary DYN-011b + CTL-001 (iteracja 5).
 
 Jeden ruch okresowy z klienta za r1 (sterowany ręcznie przez operatora, potwierdzenia w terminalu)

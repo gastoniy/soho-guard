@@ -1,3 +1,4 @@
+# AI-ASSISTED: wygenerowane z pomocą Claude Code Opus 5.5 Efforts High (Anthropic) według specyfikacji autora
 """Zestawienie wyników przebiegów (rozdział 8): wiersz na przebieg + agregaty per manifest × router.
 
 Wejście: pliki JSON przebiegów, katalogi z nimi albo wynik zbiorczy kampanii (wtedy jego przebiegi,

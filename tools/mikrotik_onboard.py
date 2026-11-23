@@ -1,34 +1,17 @@
 #!/usr/bin/env python3
 """
-mikrotik_onboard.py — Faza 0' (onboarding), B4 + B5.
+mikrotik_onboard.py — Faza 0' (onboarding).
 
-Zastępuje wcześniejszy mikrotik_baseline.py. Zmiany względem niego:
-
-  1. Transport REST → BINARY API (librouteros). REST jest tylko w v7; binary
-     API działa na v6 i v7, więc jeden kod obsługuje oba (spójnie z profilem
-     ros6/ros7 agenta, ADR-004). Onboarding łączy się z urządzeniem jeszcze
-     NIE pod baseline, więc domyślnie binary API 8728 (domyślnie włączone);
-     --tls używa 8729.
-  2. Rozdział artefaktów (B4) — patrz niżej. Poprzedni skrypt mieszał metadane
-     instalacji z migawką konfiguracji w jednym inventory.yml.
-  3. /export z hide-sensitive — poprzedni commitował sekrety urządzenia (R6).
-  4. Weryfikacja względem policy/ (ADR-003, krok 4 fazy 0') — opcjonalny krok
-     oznaczający naruszenia obecne już w chwili adopcji.
-
-TRZY ARTEFAKTY (rozwiązanie B4 — rozdzielenie ról dotąd zlanych w "inventory.yml"):
+TRZY ARTEFAKTY:
 
   routers/{router}/inventory.yml metadane instalacji + pin wersji policy +
-                                 warstwa lokalna. HUMAN-authored SSOT. Skrypt
-                                 generuje SZKIELET z autodetekcją; człowiek
-                                 uzupełnia i commituje (ADR-002).
+                                 warstwa lokalna. HUMAN-authored SSOT.
   routers/{router}/baseline-state.yml znormalizowana migawka konfiguracji (binary
                                  API) do maszynowego diffu driftu (faza statyczna).
   routers/{router}/export.rsc    surowy /export hide-sensitive (SSH) do
                                  restore/rollback; NIE do diffu, bez sekretów.
 
-Pełny /export z sekretami (do realnego restore) zostaje LOKALNIE, nigdy w repo (R6).
-
-Zależności: pip install librouteros pyyaml netmiko
+Pełny /export z sekretami (do realnego restore) zostaje LOKALNIE, nigdy w repo.
 """
 from __future__ import annotations
 
@@ -56,7 +39,7 @@ from agent.normalize import (  # noqa: E402,F401
 )
 from agent.static_eval import check_rule  # noqa: E402
 
-# --- transport (leniwe importy: pozwala testować część czystą bez bibliotek) -
+# transport
 def connect_api(host, user, password, tls=False, port=None, verify=False, ca_file=None):
     from librouteros import connect
     if tls:
@@ -65,9 +48,7 @@ def connect_api(host, user, password, tls=False, port=None, verify=False, ca_fil
         ctx = ssl.create_default_context(cafile=ca_file) if ca_file else ssl.create_default_context()
         if not verify:
             ctx.check_hostname = False
-            ctx.verify_mode = ssl.CERT_NONE   # lab: self-signed. Prod: pinuj cert.
-        # librouteros wywołuje ssl_wrapper(sock) bez server_hostname — przy
-        # weryfikacji (check_hostname) nazwa/IP musi być podana jawnie.
+            ctx.verify_mode = ssl.CERT_NONE   # lab: self-signed. Prod: pin cert.
         import functools
         wrapper = functools.partial(ctx.wrap_socket, server_hostname=host)
         return connect(username=user, password=password, host=host,
@@ -106,7 +87,7 @@ def detect_wan(state: dict) -> dict:
     """Kandydat na WAN: interfejs trasy domyślnej + jego adres i MAC.
     W v7 `gateway` to adres IP, a interfejs jest w `immediate-gw`
     ("192.168.20.1%ether1-wan"); w v6 bywa nazwa interfejsu. Wynik jest
-    KANDYDATEM do potwierdzenia przez człowieka (ADR-003: urządzenie może kłamać)."""
+    KANDYDATEM do potwierdzenia przez człowieka."""
     iface, gw = None, None
     for r in state.get("routes", []):
         if r.get("dst-address") == "0.0.0.0/0" and r.get("active", True) is not False:
@@ -137,7 +118,7 @@ def detect_wan(state: dict) -> dict:
 
 def scaffold_inventory(site_id: str, state: dict, router_id: str | None = None,
                        mgmt_address: str | None = None) -> dict:
-    """Szkielet inventory.yml (B4). Autodetekcja + pola CHANGE_ME do uzupełnienia
+    """Szkielet inventory.yml. Autodetekcja + pola CHANGE_ME do uzupełnienia
     przez człowieka. CHANGE_ME celowo blokuje commit bez przeglądu."""
     ident = state.get("identity") or []
     res = state.get("system_resource") or []
@@ -147,8 +128,7 @@ def scaffold_inventory(site_id: str, state: dict, router_id: str | None = None,
         "site_id": site_id,
         "router_id": router_id or "CHANGE_ME",    # --router-id albo człowiek: r1 / r2 / ...
         "profile": detect_profile(state),         # autodetekcja
-        # Wersja polityki: jedynym źródłem jest site.yml (policy.universal_version)
-        # repozytorium instalacji — decyzja 2026-11-02. Tu wyłącznie informacja.
+        # Wersja polityki: jedynym źródłem jest site.yml (policy.universal_version) repozytorium instalacji
         "policy": {
             "universal_version_source": "site.yml",
         },
@@ -156,13 +136,12 @@ def scaffold_inventory(site_id: str, state: dict, router_id: str | None = None,
             "mgmt_net": "CHANGE_ME",
             "mgmt_address": mgmt_address or "CHANGE_ME",   # adres api-ssl (też server_hostname TLS)
             "agent_source": "CHANGE_ME",                   # adres węzła, z którego wychodzi ruch agenta
-            # kandydaci z autodetekcji — POTWIERDZIĆ (ADR-004 atrybucja L2):
-            "wan_address": wan["wan_address"] or "CHANGE_ME",
+            "wan_address": wan["wan_address"] or "CHANGE_ME",   # adresy do potwierdzenia przez chłowieka
             "wan_mac": wan["wan_mac"] or "CHANGE_ME",
         },
         # repo instalacji: routers/<router_id>/ (jedno repo na site, wiele routerów)
         "dynamic_baseline": f"routers/{router_id or 'CHANGE_ME'}/dynamic-baseline.yml",
-        # warstwa lokalna (ADR-002): plik pisany ręcznie, onboarding go nie tworzy ani nie zmienia
+        # warstwa lokalna: plik pisany ręcznie, onboarding go nie tworzy ani nie zmienia
         "local_policy": f"routers/{router_id or 'CHANGE_ME'}/local-policy.yml",
         "onboarding": {
             "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -175,7 +154,7 @@ def scaffold_inventory(site_id: str, state: dict, router_id: str | None = None,
     }
 
 
-# --- weryfikacja względem policy/ (ADR-003 krok 4) ---------------------------
+# weryfikacja względem policy/
 def verify_against_policy(state: dict, policy_rules: list) -> list:
     """Które reguły STATYCZNE policy/ są naruszone w chwili adopcji (ewaluator wspólny
     z agentem). Zwraca listę naruszeń do przeglądu człowieka."""
@@ -191,8 +170,7 @@ def verify_against_policy(state: dict, policy_rules: list) -> list:
 
 
 def onboarding_note(violations: int, not_evaluated: int) -> str:
-    """Komunikat dla administratora zależny od wyniku (ADR-003: brak naruszeń
-    statycznych nie dowodzi braku kompromitacji)."""
+    """Komunikat dla administratora zależny od wyniku."""
     if not_evaluated:
         head = (f"Nie oceniono {not_evaluated} reguł (brak danych) — wynik niepełny, "
                 "nie zatwierdzać przed wyjaśnieniem.")
@@ -210,7 +188,7 @@ def onboarding_note(violations: int, not_evaluated: int) -> str:
 def unevaluated_rules(state: dict, policy_rules: list) -> list:
     """Reguły statyczne, których NIE dało się ocenić (brak ścieżki w RESOURCES
     albo menu nieodczytane z urządzenia). Raportowane jawnie — brak naruszenia
-    nie może wynikać z braku danych (pokrycie, ADR-005)."""
+    nie może wynikać z braku danych."""
     out = []
     for rule in policy_rules:
         if rule.get("phase") != "static" or "check" not in rule:
@@ -232,7 +210,7 @@ def load_policy(policy_dir: Path) -> list:
     return rules
 
 
-# --- CLI ---------------------------------------------------------------------
+# CLI
 def write_yaml(path: Path, data):
     path.write_text(yaml.safe_dump(data, sort_keys=True, default_flow_style=False,
                                    allow_unicode=True), encoding="utf-8")
@@ -302,8 +280,6 @@ def main(argv=None):
 
     if not args.skip_rsc:
         rsc = dump_export_rsc(args.host, args.user, args.password, ssh_key=args.ssh_key)
-        # export.rsc (nie baseline.rsc): nazwa odróżnia eksport bez sekretów od
-        # wyrenderowanego skryptu baseline z hasłami (pomyłka 2026-10-31).
         (site_dir / "export.rsc").write_text(rsc, encoding="utf-8")
         print(f"[OK] {site_dir / 'export.rsc'} (/export hide-sensitive)")
 

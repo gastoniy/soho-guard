@@ -1,10 +1,10 @@
-"""L2 statystyczna: wyniki RITA z ClickHouse (DYN-011b).
+# AI-ASSISTED: co-written
+"""L2 statystyczna: wyniki RITA z ClickHouse.
 
 Import zapisuje w threat_mixtape tylko pary przeliczone w tym imporcie (ostatni może
 nie mieć żadnego wiersza). Bieżący wynik to najnowsza ocena każdej pary (hash), której
-last_seen mieści się w oknie danych ostatniego importu; tak samo liczy `rita view`
-(porównanie na węźle 2026-11-08). Agent pyta o beacony tylko po nowym imporcie, a wynik
-trzyma lokalnie: między importami finding nie znika.
+last_seen mieści się w oknie danych ostatniego importu; tak samo liczy `rita view`.
+Agent pyta o beacony tylko po nowym imporcie, a wynik trzyma lokalnie: między importami finding nie znika.
 """
 from __future__ import annotations
 
@@ -103,8 +103,7 @@ def ipv4(value: str | None) -> str | None:
 def beacons(client, since: float, wan: str) -> list[dict]:
     """Najnowsza ocena każdej pary z danymi w oknie; próg wyniku dopiero po jej wyborze,
     żeby starsza, wyższa ocena nie zastąpiła nowszej. Jedna analiza zapisuje dla pary
-    kilka wierszy o tym samym analyzed_at (np. wiersz modyfikatorów z wynikiem 0 i wiersz
-    sni z wynikiem beaconu; węzeł, 2026-11-09), więc w obrębie analizy wygrywa najwyższy
+    kilka wierszy o tym samym analyzed_at, więc w obrębie analizy wygrywa najwyższy
     wynik, tak jak w `rita view`."""
     rows = client.query(
         "SELECT * FROM (SELECT IPv6NumToString(src) AS src, IPv6NumToString(dst) AS dst, fqdn, "

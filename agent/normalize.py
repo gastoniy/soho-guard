@@ -1,7 +1,8 @@
+# AI-ASSISTED: co-written
 """Normalizacja stanu routera wspólna dla agenta i onboardingu.
 
 Tylko biblioteka standardowa. Moduł nie otwiera połączeń: odczyt dostaje gotowy
-obiekt API. tools/validate_report.py celowo z niego nie korzysta (ADR-005).
+obiekt API.
 """
 from __future__ import annotations
 
@@ -9,7 +10,7 @@ import ipaddress
 import json
 import sys
 
-# --- zasoby wchodzące w migawkę (tylko config, nie telemetria/runtime) -------
+# zasoby wchodzące w migawkę bez telemetrii
 # Zestaw pogrupowany wg powierzchni ataku (ATT&CK) i IOC kampanii MikroTik.
 # Ścieżki jako krotki menu binary API (librouteros path), bez wiodącego '/'.
 RESOURCES = {
@@ -19,7 +20,7 @@ RESOURCES = {
     "vlans":                 ("interface", "vlan"),
     "bridges":               ("interface", "bridge"),
     "ip_addresses":          ("ip", "address"),
-    "dhcp_clients":          ("ip", "dhcp-client"),   # dynamiczny adres WAN = utrata atrybucji L2
+    "dhcp_clients":          ("ip", "dhcp-client"),
     "routes":                ("ip", "route"),
     "dns":                   ("ip", "dns"),
     "ntp_client":            ("system", "ntp", "client"),
@@ -80,23 +81,18 @@ VOLATILE_KEYS = {
     "last-link-down-time", "last-link-up-time", "link-downs",
     "actual-mtu", "current-mac-address", "uptime", "free-memory",
     "cpu-load", "free-hdd-space",
-    # liczniki i stan runtime (RouterOS 7.x) — inaczej każdy cykl dawałby drift
     "fp-rx-byte", "fp-rx-packet", "fp-tx-byte", "fp-tx-packet",
     "rx-drop", "rx-error", "tx-drop", "tx-error", "tx-queue-drop",
     "cache-used", "write-sect-since-reboot", "write-sect-total",
     "last-logged-in", "freq-drift", "status", "loop-protect-status",
-    "expires-after",   # odliczanie ważności certyfikatu — zmienia się w każdym cyklu
-    # stan synchronizacji NTP; konfiguracja to servers/server-dns-names/primary-ntp/secondary-ntp
+    "expires-after",
     "active-server", "last-adjustment", "last-update-before", "last-update-from",
     "poll-interval", "synced-server", "synced-stratum", "system-offset",
-    # stan wykonania zadania: zmienia się przy każdym uruchomieniu
     "next-run", "run-count",
 }
 
 # Wartości tajne nie trafiają do migawki: baseline-state.yml leży w repozytorium
-# instalacji (R6). Skutek: zmiana samego hasła nie jest wykrywana jako drift.
-# Flagi logiczne (certyfikat: private-key=true) są konfiguracją i zostają.
-# Celowo bez ogólnego "-key": public-key peera WireGuard jest potrzebny do driftu.
+# instalacji. Skutek: zmiana samego hasła nie jest wykrywana jako drift.
 SENSITIVE_KEYS = {"password", "passwd", "secret", "passphrase", "private-key",
                   "pre-shared-key", "preshared-key", "wpa-pre-shared-key",
                   "wpa2-pre-shared-key", "authentication-key"}
@@ -113,7 +109,7 @@ def drift_rule_id(resource: str) -> str:
     return DRIFT_PREFIX + resource.replace("_", "-")
 
 
-# --- odczyt ---------------------------------------------------------------
+# odczyt
 def fetch_resources(api, resources=RESOURCES, failed: dict | None = None) -> dict:
     """api: obiekt z metodą .path(*parts) -> iterowalne dict-y (librouteros).
     Zwraca surowy stan per klucz. Menu nieistniejące na danej wersji (np.
@@ -130,7 +126,7 @@ def fetch_resources(api, resources=RESOURCES, failed: dict | None = None) -> dic
     return out
 
 
-# --- przetwarzanie (czyste, testowalne) --------------------------------------
+# przetwarzanie (czyste, testowalne)
 def coerce(v):
     if isinstance(v, str):
         if v in ("true", "false"):
@@ -174,7 +170,7 @@ def build_state(raw: dict) -> dict:
             for k, v in raw.items()}
 
 
-# --- predykaty polityki -----------------------------------------------------
+# predykaty polityki
 def _canon(x):
     """Ujednolica reprezentację bool: API zwraca true/false, polityka pisze
     yes/no. Bez tego 'enabled=no' nie zrówna się z wartością False z API."""

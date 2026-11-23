@@ -1,12 +1,12 @@
 ---
-# DYN-011a (D-E): ukryty kanał C2 emulowany pingiem z samego routera do c2-lab.
+# DYN-011a: ukryty kanał C2 emulowany pingiem z samego routera do c2-lab.
 # apply: reguła /ip firewall raw chain=output action=notrack dla ICMP do {{ covert_target }} —
 #   wyłącza śledzenie połączeń (NAT/conntrack) dla tego ruchu, więc nie widać go w L1 (self-report
 #   agenta), a widać w L2 (mirror → Zeek). Sam ruch (ping) uruchamia harness krokiem generate.
 # revert (--tags revert): usunięcie reguły po komentarzu (pełny reset i tak przywraca baseline;
 #   revert jest obroną, gdyby resetu nie było).
 # Efekt uboczny: reguła zostaje w konfiguracji → agent zgłasza local.drift.firewall-raw
-#   (prawdziwy implant nie zostawiłby śladu; opisane w wyniku i w pracy).
+#   (prawdziwy implant nie zostawiłby śladu).
 # covert_target wstrzykuje harness (adres z puli endpointu c2-lab w harness.yml).
 - name: DYN-011a — ukryty kanał ICMP (raw notrack)
   hosts: localhost

@@ -1,5 +1,5 @@
 ---
-# POL-006: Winbox bez ograniczenia adresu (reguła policy.mgmt.winbox.not-public, bez remediate — D-A).
+# POL-006: Winbox bez ograniczenia adresu (reguła policy.mgmt.winbox.not-public, bez remediate).
 # apply: /ip service winbox address=""; revert (--tags revert): adres sprzed apply.
 # Adres baseline zależy od routera (segment MGMT), więc revert bierze go z odczytu harnessu przed apply
 # (zmienna probe_pre, podawana przez harness). Firewall input baseline nadal ogranicza 8291 do MGMT.

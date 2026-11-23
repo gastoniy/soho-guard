@@ -1,3 +1,4 @@
+# AI-ASSISTED: wygenerowane z pomocą Claude Code Opus 5.5 Efforts High (Anthropic) według specyfikacji autora
 """Logi harnessu: znaczniki w UTC, log przebiegu `<run_id>.log` obok wyniku JSON."""
 from __future__ import annotations
 

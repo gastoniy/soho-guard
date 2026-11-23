@@ -1,11 +1,10 @@
-"""Samokontrola czujników L2: wynik obniża pokrycie, nigdy nie tworzy findingu.
-
-Bez niej brak zdarzeń w L2 wygląda tak samo jak czysty ruch. Sprawdzenia:
+"""Samokontrola czujników L2.
+Sprawdzenia:
   (a) Zeek pisze: wiek current/conn.log,
   (b) utrata pakietów na mirrorze: capture_loss.log (misc/capture-loss),
   (d) ruch routera widoczny w L2: przepływ lub zapytanie z wan_address w oknie,
   (e) atrybucja: wan_address na interfejsie w L1 i brak klienta DHCP na tym interfejsie.
-(c) wiek importu RITA sprawdza __main__ przy odczycie RITA.
+  (c) wiek importu RITA sprawdza __main__ przy odczycie RITA.
 """
 from __future__ import annotations
 

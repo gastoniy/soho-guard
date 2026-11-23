@@ -1,5 +1,5 @@
 ---
-# Pełny reset (H4) — część po stronie Ansible; całość prowadzi harness/reset.py.
+# Pełny reset — część po stronie Ansible; całość prowadzi harness/reset.py.
 #
 # --tags prepare: render baseline.rsc z szablonu site-lab (commit = baseline_rev) i danych Vault,
 #                 wgranie go razem z plikami z harness.yml (upload) pod stałymi nazwami (scp -O,

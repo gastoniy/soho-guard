@@ -1,6 +1,9 @@
+# AI-ASSISTED: reguły według szkicu i analizy zagrożeń autora; pola (ścieżki, warunki, trace)
+# uzupełnione z pomocą Claude Opus 5.5 Efforts High (Anthropic) na podstawie materiałów autora, zweryfikowane ręcznie.
+
 # Polityka uniwersalna — hardening usług. Wszystkie reguły: ioc=false
 # (luka konfiguracyjna, nie oznaka aktywnej kompromitacji) → auto-remediacja
-# do stanu bezpiecznego. Pochodzenie: §3 timeline'u (mitygacje MikroTik).
+# do stanu bezpiecznego.
 layer: static
 rules:
   - id: policy.services.socks.disabled
@@ -96,3 +99,4 @@ rules:
     # Ograniczenie: "auto" przy włączonym Back To Home oznacza DDNS aktywne.
     check: { path: /ip/cloud, assert: { ddns-enabled: { one_of: ["no", "auto"] } } }
     # Bez remediate: "no" jest niepoprawne na v7, a wartość zależna od wersji wymagałaby zmiany schematu.
+    # W tym przypadku jest tylko raportowana.

@@ -1,4 +1,5 @@
-"""L2: odczyt logów Zeeka z mirrora WAN (ADR-004).
+# AI-ASSISTED: co-written
+"""L2: odczyt logów Zeeka z mirrora WAN.
 
 Okno zamiast kursora: wpis conn.log powstaje po końcu przepływu, a ts to jego początek,
 więc kursor po czasie gubiłby długie przepływy. Każdy cykl czyta od nowa ostatnie
@@ -32,8 +33,7 @@ class ZeekData:
     conn: list[dict] = field(default_factory=list)
     dns: list[dict] = field(default_factory=list)
     files: int = 0
-    # Adres → nazwy z odpowiedzi DNS w oknie, z ruchu wszystkich routerów: powiązanie
-    # nazwy z adresem nie zależy od tego, kto pytał (allowlista beaconów, D3).
+    # Adres → nazwy z odpowiedzi DNS w oknie, z ruchu wszystkich routerów
     names: dict[str, set[str]] = field(default_factory=dict)
 
 
@@ -78,9 +78,7 @@ def _files(zeek_dir: Path, kind: str, since: float) -> list[Path]:
     current = zeek_dir / "current"
     if not current.is_dir():
         raise ZeekError(f"brak katalogu {current}")
-    # Zatrzymany Zeek (zeekctl stop) archiwizuje bieżące logi. Puste okno wyglądałoby wtedy
-    # jak brak zdarzeń i rozwiązywałoby findingi, więc brak conn.log to brak danych.
-    # Pełna kontrola świeżości logów: samokontrola (iteracja 6).
+    # Zatrzymany Zeek (zeekctl stop) archiwizuje bieżące logi.
     if kind == "conn" and not (current / "conn.log").exists():
         raise ZeekError(f"brak {current / 'conn.log'}: Zeek nie zapisuje logów")
     found = [current / f"{kind}.log"] if (current / f"{kind}.log").exists() else []

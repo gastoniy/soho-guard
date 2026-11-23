@@ -1,4 +1,4 @@
-"""Mitygacja: wybór akcji wg R8 i ich wykonanie z weryfikacją ponownym odczytem."""
+"""Mitygacja: wybór akcji i ich wykonanie z weryfikacją ponownym odczytem."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field

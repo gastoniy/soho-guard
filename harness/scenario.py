@@ -1,3 +1,4 @@
+# AI-ASSISTED: wygenerowane z pomocą Claude Code Opus 5.5 Efforts High (Anthropic) według specyfikacji autora
 """Przebieg jednego scenariusza:
 
   warunki wstępne H8 (Git, z czekaniem) → bramka H5 → odczyt obiektu w baseline →

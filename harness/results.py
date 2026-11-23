@@ -1,3 +1,4 @@
+# AI-ASSISTED: wygenerowane z pomocą Claude Code Opus 5.5 Efforts High (Anthropic) według specyfikacji autora
 """Wynik przebiegu (H7): jeden plik JSON w `harness/results/` (katalog w `.gitignore`)."""
 from __future__ import annotations
 

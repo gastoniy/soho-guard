@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://soho-guard.local/schemas/1.0.0/dynamic-baseline.schema.json",
+  "$comment": "AI-ASSISTED: schemat wygenerowany z pomocą Claude Opus 5.5 Effort Hight (Anthropic); struktura, reguły i zgodność z kontraktem przejrzane i zweryfikowane przez autora (testy, walidator CI).",
   "title": "soho-guard: baseline dynamiczny routera",
   "description": "Plik routers/<router_id>/dynamic-baseline.yml pisany ręcznie (ADR-006): legalne zachowania instalacji w czasie, czyli lokalna część fazy dynamicznej. Progi uniwersalne są w policy/dynamic/. Sekcje dns i beaconing czytają detektory, więc ich pola są sprawdzane ściśle; pozostałe sekcje nie mają jeszcze detektorów. Poprawność adresów i portów sprawdza tools/policy_lint.py --dynamic.",
   "type": "object",

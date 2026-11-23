@@ -1,3 +1,4 @@
+# AI-ASSISTED: review
 """Faza statyczna: polityka uniwersalna, reguły lokalne i drift względem baseline.
 
 Moduł czysty: operuje na znormalizowanym stanie, nie otwiera połączeń ani plików.
@@ -35,7 +36,6 @@ class Violation:
     also_matched: list[str] = field(default_factory=list)
     where: dict | None = None
     drift: bool = False
-    # Faza dynamiczna: dowód behawioralny do raportu, zaufanie warstw i szczegóły lokalne.
     phase: str = "static"
     evidence: dict | None = None
     trust: dict | None = None

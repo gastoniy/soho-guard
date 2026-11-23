@@ -1,3 +1,4 @@
+# AI-ASSISTED: wygenerowane z pomocą Claude Code Opus 5.5 Efforts High (Anthropic) według specyfikacji autora
 """CLI harnessu.
 
   python -m harness [--config harness.yml] run <manifest> [--target R] [--repeat N] [--offset S]

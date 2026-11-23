@@ -1,3 +1,4 @@
+# AI-ASSISTED: review
 """CLI i cykl agenta: python -m agent --router r1 --once [--dry-run | --no-remediate]."""
 from __future__ import annotations
 
@@ -48,7 +49,7 @@ def _first(state: dict | None, resource: str, attr: str) -> str | None:
 
 
 def _postures(posture: str, report_doc: dict | None) -> tuple[str, str]:
-    """Posture do komunikatu commita i podsumowania (K1, K2). Stan opisuje sytuację po
+    """Posture do komunikatu commita i podsumowania. Stan opisuje sytuację po
     akcjach, raport tego cyklu jego findingi: przy różnicy (naprawa potwierdzona w cyklu,
     brak danych z routera) pokazujemy oba, inaczej jak dotąd sam stan."""
     reported = report_doc["verdict"]["posture"] if report_doc else posture
@@ -115,7 +116,7 @@ def _collection(l1: l1_router.L1Result, notes: list[str], l2: dict, l3: dict) ->
 
 
 def _publish(publisher: Publisher, state_path: Path, state_doc: dict, runtime_doc: dict, message: str) -> str:
-    """Wynik zapisuje się dopiero po próbie: błąd pusha trafi do raportu następnego cyklu (R3)."""
+    """Wynik zapisuje się dopiero po próbie: błąd pusha trafi do raportu następnego cyklu."""
     if not should_publish(state_doc, bool(publisher.pending()), runtime_doc["published"]):
         return "nie"
     try:
@@ -218,7 +219,7 @@ def run_cycle(ctx: Context, out_dir: Path, clock=_utc_now, connector=l1_router.c
     if check.attribution:
         zeek = zeek_eval = None
         l2_reason = f"atrybucja niepewna: {check.attribution}"
-    # RITA: tanie zapytanie o ostatni import, beacony tylko po nowym (D2).
+    # RITA: tanie zapytanie o ostatni import, beacony tylko po nowym.
     rita_data = None
     rita_reason = l2_reason
     rita_cache = out_dir / l2_rita.CACHE_FILE
@@ -236,7 +237,7 @@ def run_cycle(ctx: Context, out_dir: Path, clock=_utc_now, connector=l1_router.c
             add_error("collect-l2", "l2.rita-failed", str(exc))
     dynamic = dynamic_eval.evaluate(dynamic_rules, zeek_eval, ring if l1.samples else None,
                                     ctx.dynamic_baseline, check.zeek_blocked or l2_reason, rita_data, rita_reason)
-    # L3: reputacja celów findingów dynamicznych, tylko jako potwierdzenie (D4).
+    # L3: reputacja celów findingów dynamicznych, tylko jako potwierdzenie.
     targets, ti_rules = dynamic_eval.ti_targets(dynamic.violations, dynamic_rules)
     ti_result = l3_ti.corroborate(targets, lambda: (ti or l3_ti.connect)(ctx), out_dir / l3_ti.CACHE_FILE,
                                   now, report.write_atomic)
@@ -267,7 +268,7 @@ def run_cycle(ctx: Context, out_dir: Path, clock=_utc_now, connector=l1_router.c
     holds = []
     if mode == mitigate.FULL and publisher.branch == MAIN and ctx.universal_pin != ctx.release_tag:
         holds.append("wersja polityki niezgodna z site.yml")
-    # D5: przy podejrzeniu przejęcia automatyczne zmiany mogłyby zatrzeć ślady (ADR-003).
+    # Przy podejrzeniu przejęcia automatyczne zmiany mogłyby zatrzeć ślady.
     if any(f["compromise_indicator"] for f in reconciled.open_findings):
         holds.append("otwarty wskaźnik kompromitacji")
     hold = f"{', '.join(holds)}: zmiany na routerze wstrzymane" if holds else None
@@ -310,7 +311,7 @@ def run_cycle(ctx: Context, out_dir: Path, clock=_utc_now, connector=l1_router.c
             print(f"[KONTRAKT] {problem}", file=sys.stderr)
         return posture, error_kinds, report_doc, report_bytes, state_doc, problems
 
-    # R10: nic nie zostaje zapisane ani zmienione na routerze, jeśli dokument łamie kontrakt.
+    # Nic nie zostaje zapisane ani zmienione na routerze, jeśli dokument łamie kontrakt.
     posture, error_kinds, report_doc, report_bytes, state_doc, problems = assemble()
     if problems:
         return EXIT_FAILED

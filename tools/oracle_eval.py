@@ -1,8 +1,9 @@
+# AI-ASSISTED: co-written
 #!/usr/bin/env python3
 """Oracle referencyjny: ocena manifestu scenariusza względem opublikowanego
-raportu i stanu (ADR-005, kontrakt B1).
+raportu i stanu.
 
-To jest REFERENCJA kontraktu, nie pełny oracle harnessu (C4). Dowodzi, że
+To jest REFERENCJA kontraktu, nie pełny oracle harnessu. Dowodzi, że
 pola expect manifestu odwzorowują się jednoznacznie na asercje wobec raportu.
 Pełny oracle harnessu dokłada: odczyt stanu routera własnym kanałem,
 pomiar MTTD od znacznika t0 i czekanie na cykl agenta.
@@ -28,7 +29,7 @@ def oracle_eval(manifest: dict, report: dict | None, state: dict) -> list[str]:
     exp = manifest["expect"]
     f: list[str] = []
 
-    # --- scenariusz bez detekcji: benign, control ---
+    # scenariusz bez detekcji: benign, control
     if not exp["detected"]:
         if report is not None:
             new = [x for x in report["findings"] if x["status"] == "new"]
@@ -39,7 +40,7 @@ def oracle_eval(manifest: dict, report: dict | None, state: dict) -> list[str]:
             f.append(f"state.posture '{state['posture']}' != oczekiwane '{exp['posture']}'")
         return f
 
-    # --- scenariusz wykrywany ---
+    # scenariusz wykrywany
     if report is None:
         return ["oczekiwano raportu, nie powstał"]
 

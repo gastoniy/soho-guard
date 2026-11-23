@@ -13,8 +13,7 @@ def local_ref(run_id: str, name: str) -> str:
 
 
 def without_secrets(raw: dict) -> dict:
-    """Odczyt API bez wartości tajnych: konto monitor może je widzieć, a dowód ich nie
-    potrzebuje."""
+    """Odczyt API bez wartości tajnych: konto monitor może je widzieć, a dowód ich nie potrzebuje."""
     return {resource: [{k: v for k, v in row.items() if not _is_sensitive(k, v)} for row in rows]
             for resource, rows in raw.items()}
 

@@ -73,7 +73,7 @@ class Context:
     baseline: dict
     baseline_rel: str
     paths: Paths
-    # Atrybucja L2 po adresie WAN bez maski (ADR-004). None: L2 nie da się przypisać.
+    # Atrybucja L2 po adresie WAN bez maski. None: L2 nie da się przypisać.
     wan_address: str | None = None
     dynamic_baseline: dict = field(default_factory=dict)
     config_errors: list[tuple[str, str]] = field(default_factory=list)

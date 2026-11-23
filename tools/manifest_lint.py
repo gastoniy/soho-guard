@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""Walidacja manifestu scenariusza (ADR-005 / B1).
+"""Walidacja manifestu scenariusza.
 
 Dwa poziomy:
   1. struktura   - JSON Schema 2020-12 (schemas/scenario.schema.json)
   2. spójność    - reguły zależne od klasy, których JSON Schema nie wyraża:
-                   zgodność expect z class, posture z rule_source (R1 z ADR-005),
+                   zgodność expect z class, posture z rule_source,
                    prefiks reguły z pochodzeniem.
 
 Użycie: manifest_lint.py scenariusz.yml...
 Kod wyjścia: 0 = OK, 1 = naruszenie, 2 = błąd odczytu/użycia.
-Wymaga: PyYAML, jsonschema>=4.18.
 """
 from __future__ import annotations
 import json, sys
@@ -53,8 +52,6 @@ CLASS_RULES = {
                     end_state=None, posture={"no-violations"}, phase=None, generate=True),
 }
 
-# D-A: reguła uniwersalna z remediate -> naprawa i powrót do baseline;
-# reguła uniwersalna bez remediate -> akcja none, router bez zmian.
 POLICY_ACTION_END_STATE = {"auto-remediate": "baseline", "none": "unchanged"}
 
 
@@ -111,7 +108,6 @@ def _consistency_errors(doc) -> list[str]:
     if cls == "control" and doc.get("generate", {}).get("from") != "other-router":
         out.append("class=control: generate.from musi być 'other-router'")
 
-    # R1 (ADR-005): spójność prefiksu reguły z rule_source
     if exp.get("detected") and "rule" in exp:
         is_local = exp["rule"].startswith("local.")
         src = exp.get("rule_source")

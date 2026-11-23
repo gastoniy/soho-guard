@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Walidator kontraktu raportu agenta soho-guard (ADR-005).
+# AI-ASSISTED: generated
+"""Walidator kontraktu raportu agenta soho-guard.
 
 Dwa poziomy kontroli:
   1. struktura  - JSON Schema 2020-12 (schemas/*.schema.json)
   2. semantyka  - reguły międzypolowe, których JSON Schema nie wyraża:
-                  R1 posture, R2 coverage, R6 prywatność i redakcja,
-                  R8 wybór akcji (dwa tory), spójność liczników i odnośników
+                  posture, coverage, prywatność i redakcja,
+                  wybór akcji, spójność liczników i odnośników
 
 Użycie:
   validate_report.py report <plik>... [--lan-prefix CIDR ...]
@@ -14,12 +15,10 @@ Użycie:
 
 Kod wyjścia: 0 = poprawne, 1 = naruszenie kontraktu, 2 = błąd użycia lub odczytu.
 
-WAŻNE (ADR-005): agent NIE importuje tego modułu do wyznaczania własnego wyroku.
+WAŻNE: agent NIE importuje tego modułu do wyznaczania własnego wyroku.
 Walidator jest niezależną implementacją reguł. Wspólny kod sprawiłby, że błąd
 w regule przechodziłby walidację niezauważony - ta sama zasada, co rozdział
 kodu harnessu i agenta.
-
-Wymagania: Python >= 3.10, jsonschema >= 4.18.
 """
 from __future__ import annotations
 
@@ -38,7 +37,7 @@ from referencing import Registry, Resource
 
 SCHEMA_DIR = Path(__file__).resolve().parent.parent / "schemas"
 
-# R6: klucze atrybutów, których wartości muszą być zredagowane.
+# Klucze atrybutów, których wartości muszą być zredagowane.
 SENSITIVE_KEY = re.compile(
     r"(^|[.-])(password|passwd|secret|passphrase|private-key|pre-shared-key|preshared-key|"
     r"wpa-pre-shared-key|wpa2-pre-shared-key|authentication-key|key)$"
@@ -47,10 +46,7 @@ REDACTED = re.compile(r"^redacted:sha256:[0-9a-f]{8}$")
 
 POSTURE_ORDER = ("compromise-suspected", "policy-violation", "site-drift", "inconclusive", "no-violations")
 
-
-# --------------------------------------------------------------------------- #
 # Ładowanie schematów
-# --------------------------------------------------------------------------- #
 def _load_schemas() -> tuple[dict[str, dict], Registry]:
     schemas: dict[str, dict] = {}
     resources = []
@@ -82,16 +78,13 @@ def _structural_errors(doc: object, schema_name: str) -> list[str]:
         errors.append(f"struktura {pointer}: {message}")
     return errors
 
-
-# --------------------------------------------------------------------------- #
 # Reguły
-# --------------------------------------------------------------------------- #
 def _ts(value: str) -> datetime:
     return datetime.strptime(value, "%Y-%m-%dT%H:%M:%S.%fZ")
 
 
 def derive_posture(items: list[tuple[bool, str]], coverage: str) -> str:
-    """R1. items: (wskaźnik_kompromitacji, rule_source) dla każdego naruszenia."""
+    """items: (wskaźnik_kompromitacji, rule_source) dla każdego naruszenia."""
     if any(indicator for indicator, _ in items):
         return "compromise-suspected"
     if any(source == "universal" for _, source in items):
@@ -104,7 +97,6 @@ def derive_posture(items: list[tuple[bool, str]], coverage: str) -> str:
 
 
 def derive_coverage(collection: dict) -> str:
-    """R2."""
     for layer in collection.values():
         if layer["required"] and layer["status"] != "ok":
             return "partial"
@@ -112,7 +104,7 @@ def derive_coverage(collection: dict) -> str:
 
 
 def allowed_action_types(finding: dict, mitigation_mode: str) -> set[str]:
-    """R8. Dopuszczalne typy akcji dla naruszenia."""
+    """Dopuszczalne typy akcji dla naruszenia."""
     if finding["trust"]["divergence"] or finding["ioc"]:
         return {"alert"}
     if finding["rule_source"] == "universal":
@@ -156,18 +148,15 @@ def _semantic_report_errors(doc: dict, lan_nets: list) -> list[str]:
         if bool(f["trust"]["contradicted_by"]) != f["trust"]["divergence"]:
             errors.append(f"/findings/{i}/trust: divergence musi być prawdą wtedy i tylko wtedy, gdy contradicted_by jest niepuste")
 
-    # R2
     expected_cov = derive_coverage(doc["collection"])
     if v["coverage"] != expected_cov:
         errors.append(f"/verdict/coverage: '{v['coverage']}', wg R2 powinno być '{expected_cov}'")
 
-    # R1 (na podstawie coverage wyliczonego, nie deklarowanego)
     items = [(f["trust"]["divergence"] or f["ioc"], f["rule_source"]) for f in findings]
     expected_posture = derive_posture(items, expected_cov)
     if v["posture"] != expected_posture:
         errors.append(f"/verdict/posture: '{v['posture']}', wg R1 powinno być '{expected_posture}'")
 
-    # R8 + odnośniki akcji
     mitigation = doc["policy"]["mitigation_mode"]
     actions_per_fp: dict[str, int] = {}
     for i, a in enumerate(doc["actions"]):
@@ -192,7 +181,7 @@ def _semantic_report_errors(doc: dict, lan_nets: list) -> list[str]:
         if f["status"] == "persisting" and count > 1:
             errors.append(f"/findings/{i}: utrzymujące się naruszenie może mieć najwyżej jedną akcję, jest {count}")
 
-    # R6: redakcja wartości wrażliwych i brak hostów LAN
+    # Redakcja wartości wrażliwych i brak hostów LAN
     for i, f in enumerate(findings):
         ev = f["evidence"]
         if ev["type"] == "state":
@@ -232,9 +221,7 @@ def _semantic_state_errors(doc: dict) -> list[str]:
     return errors
 
 
-# --------------------------------------------------------------------------- #
 # API
-# --------------------------------------------------------------------------- #
 def validate_report(doc: object, lan_prefixes: list[str] | None = None) -> list[str]:
     errors = _structural_errors(doc, "report.schema.json")
     if errors:
@@ -286,15 +273,13 @@ def validate_chain(directory: Path) -> list[str]:
     return errors
 
 
-# --------------------------------------------------------------------------- #
 # CLI
-# --------------------------------------------------------------------------- #
 def _load(path: Path) -> object:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Walidator kontraktu raportu agenta soho-guard (ADR-005)")
+    parser = argparse.ArgumentParser(description="Walidator kontraktu raportu agenta soho-guard")
     sub = parser.add_subparsers(dest="cmd", required=True)
     p_report = sub.add_parser("report", help="walidacja raportów")
     p_report.add_argument("files", nargs="+", type=Path)

@@ -1,4 +1,4 @@
-# # AI-ASSISTED: review
+# AI-ASSISTED: review
 """Faza statyczna: polityka uniwersalna, reguły lokalne i drift względem baseline.
 
 Moduł czysty: operuje na znormalizowanym stanie, nie otwiera połączeń ani plików.

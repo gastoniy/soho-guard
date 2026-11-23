@@ -2,6 +2,17 @@
 
 Format: `vMAJOR.MINOR.PATCH-lab` (0.x — kontrakt może się zmieniać). Opublikowanych tagów nie przesuwa się ani nie usuwa.
 
+## [v0.8.1-lab] — 2026-11-23
+Tag końcowy pracy dyplomowej. Zachowanie agenta, polityki, harnessu i narzędzi bez zmian względem
+`v0.8.0-lab` (AST kodu identyczne poza docstringami; schematy identyczne poza `$comment`).
+Wyniki testów pochodzą z agenta `v0.7.1-lab` i harnessu `v0.8.0-lab`.
+
+### Zmienione
+- Oznaczenia udziału AI: nagłówki `AI-ASSISTED` w kodzie i polityce, `$comment` w schematach JSON.
+- README katalogów `harness/`, `policy/`, `tests/`, `tools/`.
+- Uporządkowane komentarze i docstringi (usunięte odwołania do wewnętrznych notatek).
+- `policy/static/mgmt-exposure.yml`: opis `trace.timeline` reguły SSH (pole opisowe, bez wpływu na ocenę).
+
 ## [v0.8.0-lab] — 2026-11-19
 Zamrożenie repozytorium przed kampanią końcową pracy dyplomowej. Agent i polityka bez zmian
 względem `v0.7.1-lab`; węzeł monitorujący pozostaje na `v0.7.1-lab` (bez wdrożenia tego taga).

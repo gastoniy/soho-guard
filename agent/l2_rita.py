@@ -3,7 +3,7 @@
 
 Import zapisuje w threat_mixtape tylko pary przeliczone w tym imporcie (ostatni może
 nie mieć żadnego wiersza). Bieżący wynik to najnowsza ocena każdej pary (hash), której
-last_seen mieści się w oknie danych ostatniego importu; tak samo liczy `rita view`. 
+last_seen mieści się w oknie danych ostatniego importu; tak samo liczy `rita view`.
 Agent pyta o beacony tylko po nowym imporcie, a wynik trzyma lokalnie: między importami finding nie znika.
 """
 from __future__ import annotations

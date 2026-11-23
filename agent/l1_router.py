@@ -115,7 +115,7 @@ def sample_connections(api, clock: Callable[[], datetime], sleep=time.sleep) -> 
 
 
 def _classify_connect_error(exc: Exception) -> tuple[str, bool]:
-    """Zwraca (kod błędu, czy router odrzucił logowanie). 
+    """Zwraca (kod błędu, czy router odrzucił logowanie).
     Tylko odrzucenie jest sygnałem; awaria łączności obniża pokrycie i nie jest wskaźnikiem kompromitacji."""
     if isinstance(exc, ssl.SSLCertVerificationError):
         return "l1.tls-verify-failed", False
